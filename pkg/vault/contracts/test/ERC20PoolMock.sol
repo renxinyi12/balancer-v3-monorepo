@@ -33,12 +33,21 @@ contract ERC20PoolMock is ERC20PoolToken, IBasePool {
         }
     }
 
+    function onInitialize(
+        uint256[] memory amountsIn,
+        bytes memory
+    ) external pure override returns (uint256[] memory, uint256) {
+        return (amountsIn, amountsIn[0]);
+    }
+
     function onAddLiquidity(
         address,
         uint256[] memory,
         uint256[] memory maxAmountsIn,
+        uint256,
+        AddLiquidityKind,
         bytes memory
-    ) external pure returns (uint256[] memory amountsIn, uint256 bptAmountOut) {
+    ) external pure override returns (uint256[] memory amountsIn, uint256 bptAmountOut) {
         return (maxAmountsIn, maxAmountsIn[0]);
     }
 
@@ -57,10 +66,11 @@ contract ERC20PoolMock is ERC20PoolToken, IBasePool {
         address,
         uint256[] memory,
         uint256[] memory minAmountsOut,
-        uint256,
+        uint256 maxBptAmountIn,
+        RemoveLiquidityKind,
         bytes memory
-    ) external pure returns (uint256[] memory amountsOut) {
-        return minAmountsOut;
+    ) external pure override returns (uint256[] memory amountsOut, uint256 bptAmountIn) {
+        return (minAmountsOut, maxBptAmountIn);
     }
 
     function onAfterRemoveLiquidity(
