@@ -25,7 +25,10 @@ contract CompositeLiquidityRouter is ICompositeLiquidityRouter, CompositeLiquidi
         IWETH weth,
         IPermit2 permit2,
         string memory routerVersion
-    ) CompositeLiquidityRouterQueries(vault, weth, permit2, routerVersion) {
+    )
+        // This router uses permit2, so we set isAggregator to `false`.
+        CompositeLiquidityRouterQueries(vault, weth, permit2, false, routerVersion)
+    {
         // solhint-disable-previous-line no-empty-blocks
     }
 
